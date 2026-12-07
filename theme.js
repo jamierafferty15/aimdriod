@@ -10,9 +10,11 @@
     var light = theme === 'light';
     var button = document.getElementById('theme-toggle');
     if (!button) return;
-    button.setAttribute('aria-pressed', String(light));
     button.title = light ? 'Switch to dark mode' : 'Switch to light mode';
-    button.querySelector('.theme-label').textContent = light ? 'Dark mode' : 'Light mode';
+    button.setAttribute('aria-label', button.title);
+    button.querySelector('svg').innerHTML = light
+      ? '<path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = light ? '#f8f9f5' : '#090909';
   }
